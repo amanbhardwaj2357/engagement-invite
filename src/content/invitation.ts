@@ -8,14 +8,14 @@
 export const TBD = '[TBD]';
 
 export const content = {
-  couple: { first: 'Jaya', second: 'Aman', monogram: ['J', 'A'] as [string, string] },
+  couple: { first: 'Jaya', second: 'Aman', monogram: ['A', 'J'] as [string, string] },
 
   /** Used for the link preview (WhatsApp, etc.) and browser tab. */
   seo: {
-    title: 'Jaya & Aman · Engagement Invitation',
+    title: 'Aman & Jaya · Engagement Invitation',
     description:
-      'With the blessings of our elders, we joyfully invite you to the engagement (Roka) of Jaya & Aman, Friday, 4 December 2026, Jaipur.',
-    siteName: 'Jaya & Aman',
+      'With the blessings of our elders, we joyfully invite you to the engagement (Roka) of Aman & Jaya, Friday, 4 December 2026, Jaipur.',
+    siteName: 'Aman & Jaya',
   },
 
   opening: {
@@ -67,7 +67,6 @@ export const content = {
         time: '6:00 PM',
         venue: 'Party Hall @ Clubhouse',
         address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
       },
       {
         id: 'dinner',
@@ -76,11 +75,8 @@ export const content = {
         time: '8:00 PM',
         venue: 'Party Hall @ Clubhouse',
         address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
       },
     ],
-    orderOfEvents: '', // cards are already in order; type text here to show an extra line,
-    dressCode: TBD,
   },
 
   /** Optional files. If present they are used; otherwise built-in fallbacks. */
@@ -96,7 +92,6 @@ export const content = {
   },
 
   toasts: {
-    directions: 'Venue [TBD]. Directions will be added soon.',
     musicUnavailable: 'Music is unavailable on this device',
   },
 };

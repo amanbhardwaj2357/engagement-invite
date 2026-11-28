@@ -1,4 +1,4 @@
-# Jaya & Aman: engagement e-invitation
+# Aman & Jaya: engagement e-invitation
 
 Next.js static site. Edit **everything** in `src/content/invitation.ts` (names, events, venue).
 

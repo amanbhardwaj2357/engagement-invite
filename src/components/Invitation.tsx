@@ -128,9 +128,6 @@ export default function Invitation({ assets }: { assets: { ganesha: string; musi
             <div style={{ alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: 'var(--sp-5)', marginTop: 'var(--sp-6)' }}>
               {c.events.list.map((ev) => <EventCard key={ev.id} ev={ev} say={say} />)}
             </div>
-            <p data-reveal="" style={{ margin: 'var(--sp-5) 0 0', fontFamily: 'var(--font-sans)', fontSize: 15, letterSpacing: '.1em', fontVariantCaps: 'small-caps' }}>
-              {c.events.orderOfEvents && <>Order of events: {c.events.orderOfEvents}<br /></>}Dress code: {c.events.dressCode}
-            </p>
           </section>
 
 
@@ -213,9 +210,6 @@ function EventCard({ ev, say }: { ev: Ev; say: (m: string) => void }) {
     ['Time', ev.time],
     ['Venue', <>{ev.venue}<br /><span style={{ fontSize: 17, fontWeight: 400 }}>{isTbd(ev.address) ? 'Address [TBD]' : ev.address}</span></>],
   ];
-  const directions = ev.mapsUrl
-    ? <a className="btn btn-ghost" href={ev.mapsUrl} target="_blank" rel="noopener"><PinIcon />Directions</a>
-    : <button type="button" className="btn btn-ghost" onClick={() => say(content.toasts.directions)}><PinIcon />Directions</button>;
   return (
     <article data-reveal="" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)', padding: 'var(--sp-5) var(--sp-4) var(--sp-4)', background: 'var(--ivory)', border: '1px solid var(--gold)', borderRadius: 'var(--radius-md)', boxShadow: 'inset 0 0 0 4px var(--ivory), inset 0 0 0 5px rgba(201,162,75,.45)' }}>
       <h3 style={{ margin: 0, fontSize: 28, fontWeight: 600, color: 'var(--maroon)' }}>{ev.title}</h3>
@@ -228,9 +222,7 @@ function EventCard({ ev, say }: { ev: Ev; say: (m: string) => void }) {
           </div>
         ))}
       </dl>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)' }}>{directions}</div>
     </article>
   );
 }
 
-const PinIcon = () => <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.4" /></svg>;
