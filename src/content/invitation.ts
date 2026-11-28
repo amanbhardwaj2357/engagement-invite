@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  EDIT EVERYTHING HERE.  This is the only file you need to touch
- *  to update names, events, venue, RSVP number and photos.
+ *  to update names, events, venue.
  *  Anything written as "[TBD]" is shown as-is on the page.
  * ============================================================
  */
@@ -67,9 +67,8 @@ export const content = {
         time: TBD,
         venue: TBD,
         address: TBD,
-        // Fill these once known (Directions / Add to Calendar switch on automatically):
+        // Add a Google Maps link to switch Directions on:
         mapsUrl: '', // e.g. 'https://maps.app.goo.gl/xxxx'
-        calendar: null as null | { start: string; end: string; allDay?: boolean }, // 'YYYY-MM-DDTHH:mm' IST
       },
       {
         id: 'ring-ceremony',
@@ -79,12 +78,6 @@ export const content = {
         venue: TBD,
         address: TBD,
         mapsUrl: '',
-        // Date is fixed, time is not: add to calendar as an all-day entry for now.
-        calendar: { start: '2026-12-04', end: '2026-12-05', allDay: true } as null | {
-          start: string;
-          end: string;
-          allDay?: boolean;
-        },
       },
       {
         id: 'lunch-dinner',
@@ -94,29 +87,10 @@ export const content = {
         venue: TBD,
         address: TBD,
         mapsUrl: '',
-        calendar: null as null | { start: string; end: string; allDay?: boolean },
       },
     ],
     orderOfEvents: TBD,
     dressCode: TBD,
-    calendarCity: 'Jaipur, Rajasthan',
-    calendarTitleSuffix: ': Aman & Jaya (Roka)',
-  },
-
-  gallery: {
-    heading: 'Moments',
-    /**
-     * Put your photos in /public/photos and list them here.
-     * Any file that is missing shows a tasteful placeholder instead.
-     * Tip: portrait JPG/WebP, about 900 x 1200 px, under 250 KB each.
-     */
-    photos: [
-      { src: '/photos/photo-1.jpg', alt: 'Aman and Jaya, photo 1' },
-      { src: '/photos/photo-2.jpg', alt: 'Aman and Jaya, photo 2' },
-      { src: '/photos/photo-3.jpg', alt: 'Aman and Jaya, photo 3' },
-      { src: '/photos/photo-4.jpg', alt: 'Aman and Jaya, photo 4' },
-      { src: '/photos/photo-5.jpg', alt: 'Aman and Jaya, photo 5' },
-    ],
   },
 
   /** Optional files. If present they are used; otherwise built-in fallbacks. */
@@ -129,18 +103,10 @@ export const content = {
 
   rsvp: {
     closing: 'Thank you for being part of our joy with your presence and blessings.',
-    button: 'RSVP',
-    /** WhatsApp number, digits only with country code, e.g. '919876543210'. Leave '' while TBD. */
-    whatsappNumber: '',
-    detailsLabel: 'RSVP details: [TBD]',
-    message:
-      'Namaste! We are happy to confirm our presence at the engagement of Aman & Jaya on 4 December 2026, Jaipur.\n\nName: \nNumber of guests: ',
   },
 
   toasts: {
     directions: 'Venue [TBD]. Directions will be added soon.',
-    calendar: 'Date and time [TBD]. Calendar entry will be added soon.',
-    rsvp: 'RSVP number [TBD]',
     musicUnavailable: 'Music is unavailable on this device',
   },
 };

@@ -1,8 +1,8 @@
 # Aman & Jaya: engagement e-invitation
 
-Next.js static site. Edit **everything** in `src/content/invitation.ts` (names, events, venue, RSVP WhatsApp number, photo list).
+Next.js static site. Edit **everything** in `src/content/invitation.ts` (names, events, venue).
 
-Add files: `public/photos/photo-1..5.jpg`, `public/audio/instrumental.mp3`, optionally `public/images/ganesha.png`.
+Add files: `public/audio/instrumental.mp3`, optionally `public/images/ganesha.png`.
 
 ```bash
 npm install

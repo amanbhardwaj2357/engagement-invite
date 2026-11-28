@@ -6,40 +6,19 @@ import Petals from './Petals';
 import { Rule, Ganesha, Garland, Diya, Countdown, useCountdown, useReveals } from './parts';
 import { ARCH_INNER } from './art';
 
-type Photo = { src: string; alt: string; exists: boolean };
 type Ev = (typeof content.events.list)[number];
 type Phase = 'closed' | 'bloom' | 'reveal' | 'open';
 
 const T = { revealAt: 3000, openAt: 4000, reducedFade: 800, toast: 2800 };
-const STEP = 278; // photo width 262 + gap 16
 
 const isTbd = (s: string) => !s || s.includes('TBD');
 
-function calendarUrl(ev: Ev) {
-  if (!ev.calendar) return '';
-  const { start, end, allDay } = ev.calendar;
-  const clean = (s: string) => s.replace(/[-:]/g, '');
-  const dates = allDay ? `${clean(start)}/${clean(end)}` : `${clean(start)}00/${clean(end)}00`;
-  const loc = !isTbd(ev.venue) ? [ev.venue, !isTbd(ev.address) ? ev.address : ''].filter(Boolean).join(', ') : content.events.calendarCity;
-  const q = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: ev.title + content.events.calendarTitleSuffix,
-    dates,
-    location: loc,
-    details: 'Time and venue to be confirmed.',
-  });
-  if (!allDay) q.set('ctz', 'Asia/Kolkata');
-  return 'https://calendar.google.com/calendar/render?' + q.toString();
-}
-
-export default function Invitation({ photos, assets }: { photos: Photo[]; assets: { ganesha: string; music: string } }) {
+export default function Invitation({ assets }: { assets: { ganesha: string; music: string } }) {
   const [phase, setPhase] = useState<Phase>('closed');
   const [muted, setMuted] = useState(false);
   const [toast, setToast] = useState('');
-  const [photo, setPhoto] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const musicRef = useRef<Music | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -94,18 +73,6 @@ export default function Invitation({ photos, assets }: { photos: Photo[]; assets
     const next = !m.muted;
     m.setMuted(next);
     setMuted(next);
-  };
-
-  const goPhoto = (i: number) => {
-    const n = Math.max(0, Math.min(photos.length - 1, i));
-    trackRef.current?.scrollTo({ left: n * STEP, behavior: reduced() ? 'auto' : 'smooth' });
-    setPhoto(n);
-  };
-
-  const rsvp = () => {
-    const num = content.rsvp.whatsappNumber.replace(/\D/g, '');
-    if (!num) { say(content.toasts.rsvp); return; }
-    window.open(`https://wa.me/${num}?text=${encodeURIComponent(content.rsvp.message)}`, '_blank', 'noopener');
   };
 
   const title = left === null || left > 0 ? content.countdown.titleBefore : left > -86400000 ? content.countdown.titleDay : content.countdown.titleAfter;
@@ -166,43 +133,6 @@ export default function Invitation({ photos, assets }: { photos: Photo[]; assets
             </p>
           </section>
 
-          {/* 5 GALLERY */}
-          <section aria-label="Gallery" className="sec" style={{ padding: 'var(--sp-8) 0 0' }}>
-            <h2 data-reveal="" className="h2">{c.gallery.heading}</h2>
-            <Rule width={100} />
-            <div data-reveal="" style={{ alignSelf: 'stretch', marginTop: 'var(--sp-6)' }}>
-              <div className="track" ref={trackRef} tabIndex={0} aria-label="Couple photos, swipe to browse"
-                onScroll={(e) => {
-                  const n = Math.max(0, Math.min(photos.length - 1, Math.round(e.currentTarget.scrollLeft / STEP)));
-                  if (n !== photo) setPhoto(n);
-                }}
-                style={{ display: 'flex', gap: 'var(--sp-4)', overflowX: 'auto', scrollSnapType: 'x mandatory', paddingInline: 'calc((100% - 262px) / 2)', touchAction: 'pan-x pan-y' }}>
-                {photos.map((p, i) => (
-                  <figure key={p.src} style={{ flex: 'none', width: 262, margin: 0, scrollSnapAlign: 'center' }}>
-                    <div style={{ height: 360, padding: 7, border: '1px solid var(--gold)', borderRadius: '131px 131px var(--radius-sm) var(--radius-sm)' }}>
-                      {p.exists ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={p.src} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width={248} height={346}
-                          style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', border: '1px solid var(--gold)', borderRadius: '124px 124px 4px 4px', background: 'var(--blush)' }} />
-                      ) : (
-                        <div role="img" aria-label={`Placeholder for couple photo ${i + 1}`} style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, border: '1px solid var(--gold)', borderRadius: '124px 124px 4px 4px', background: 'var(--blush)' }}>
-                          <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7A5C1E" strokeWidth="1"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.8" /><path d="M4 18l5-5 3.5 3.5L16 12l4.5 5" /></svg>
-                          <p className="label">Couple Photo {i + 1}</p>
-                        </div>
-                      )}
-                    </div>
-                  </figure>
-                ))}
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--sp-4)', marginTop: 'var(--sp-4)' }}>
-                <RoundBtn label="Previous photo" onClick={() => goPhoto(photo - 1)}><path d="M15 5l-7 7 7 7" /></RoundBtn>
-                <div aria-hidden="true" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                  {photos.map((p, i) => <span key={p.src} className="dot" data-on={photo === i ? '1' : '0'} />)}
-                </div>
-                <RoundBtn label="Next photo" onClick={() => goPhoto(photo + 1)}><path d="M9 5l7 7-7 7" /></RoundBtn>
-              </div>
-            </div>
-          </section>
 
           {/* 6 COUNTDOWN */}
           <section aria-label="Countdown" className="sec" style={{ padding: 'var(--sp-8) var(--sp-5) 0' }}>
@@ -215,10 +145,6 @@ export default function Invitation({ photos, assets }: { photos: Photo[]; assets
           {/* 7 RSVP + CLOSING */}
           <section aria-label="RSVP" className="sec" style={{ padding: 'var(--sp-8) var(--sp-6) 56px' }}>
             <p data-reveal="" style={{ margin: 0, maxWidth: 300, fontSize: 26, fontStyle: 'italic', fontWeight: 500, lineHeight: 1.4, color: 'var(--maroon)', textWrap: 'balance' }}>{c.rsvp.closing}</p>
-            <div data-reveal="" style={{ alignSelf: 'stretch', marginTop: 'var(--sp-6)' }}>
-              <button type="button" className="btn btn-solid" onClick={rsvp} style={{ width: '100%', minHeight: 54, fontSize: 18, borderColor: 'var(--gold)' }}>{c.rsvp.button}</button>
-              {!c.rsvp.whatsappNumber && <p className="label" style={{ margin: 'var(--sp-3) 0 0', letterSpacing: '.1em' }}>{c.rsvp.detailsLabel}</p>}
-            </div>
             <div data-reveal="" style={{ marginTop: 'var(--sp-7)' }}><Garland /></div>
             <div data-reveal="" role="img" aria-label={`Monogram ${c.couple.monogram[0]} and ${c.couple.monogram[1]}`} style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-4)', marginTop: 'var(--sp-5)', fontSize: 40, fontWeight: 500, color: 'var(--maroon)' }}>
               <span>{c.couple.monogram[0]}</span><span style={{ width: 1, height: 40, background: 'var(--gold)' }} /><span>{c.couple.monogram[1]}</span>
@@ -266,14 +192,6 @@ export default function Invitation({ photos, assets }: { photos: Photo[]; assets
   );
 }
 
-function RoundBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button type="button" aria-label={label} onClick={onClick} style={{ width: 44, height: 44, borderRadius: '50%', border: '1px solid var(--gold)', background: 'var(--ivory)', color: 'var(--maroon)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 }}>
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">{children}</svg>
-    </button>
-  );
-}
-
 function Name({ children, inline }: { children: React.ReactNode; inline?: boolean }) {
   const s = <span style={{ fontSize: 'var(--fs-name-sm)', fontWeight: 600, color: 'var(--charcoal)', lineHeight: 1.3 }}>{children}</span>;
   return inline ? s : <p style={{ margin: 0 }}>{s}</p>;
@@ -290,7 +208,6 @@ function FamilyCard({ label, children }: { label: string; children: React.ReactN
 }
 
 function EventCard({ ev, say }: { ev: Ev; say: (m: string) => void }) {
-  const cal = calendarUrl(ev);
   const rows: [string, React.ReactNode][] = [
     ['Date', ev.date],
     ['Time', ev.time],
@@ -299,9 +216,6 @@ function EventCard({ ev, say }: { ev: Ev; say: (m: string) => void }) {
   const directions = ev.mapsUrl
     ? <a className="btn btn-ghost" href={ev.mapsUrl} target="_blank" rel="noopener"><PinIcon />Directions</a>
     : <button type="button" className="btn btn-ghost" onClick={() => say(content.toasts.directions)}><PinIcon />Directions</button>;
-  const calendar = cal
-    ? <a className="btn btn-solid" href={cal} target="_blank" rel="noopener"><CalIcon />Add to Calendar</a>
-    : <button type="button" className="btn btn-solid" onClick={() => say(content.toasts.calendar)}><CalIcon />Add to Calendar</button>;
   return (
     <article data-reveal="" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-4)', padding: 'var(--sp-5) var(--sp-4) var(--sp-4)', background: 'var(--ivory)', border: '1px solid var(--gold)', borderRadius: 'var(--radius-md)', boxShadow: 'inset 0 0 0 4px var(--ivory), inset 0 0 0 5px rgba(201,162,75,.45)' }}>
       <h3 style={{ margin: 0, fontSize: 28, fontWeight: 600, color: 'var(--maroon)' }}>{ev.title}</h3>
@@ -314,10 +228,9 @@ function EventCard({ ev, say }: { ev: Ev; say: (m: string) => void }) {
           </div>
         ))}
       </dl>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)' }}>{directions}{calendar}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--sp-2)' }}>{directions}</div>
     </article>
   );
 }
 
 const PinIcon = () => <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.4" /></svg>;
-const CalIcon = () => <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>;
