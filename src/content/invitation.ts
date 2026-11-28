@@ -8,14 +8,14 @@
 export const TBD = '[TBD]';
 
 export const content = {
-  couple: { first: 'Aman', second: 'Jaya', monogram: ['A', 'J'] as [string, string] },
+  couple: { first: 'Jaya', second: 'Aman', monogram: ['J', 'A'] as [string, string] },
 
   /** Used for the link preview (WhatsApp, etc.) and browser tab. */
   seo: {
-    title: 'Aman & Jaya · Engagement Invitation',
+    title: 'Jaya & Aman · Engagement Invitation',
     description:
-      'With the blessings of our elders, we joyfully invite you to the engagement (Roka) of Aman & Jaya, Friday, 4 December 2026, Jaipur.',
-    siteName: 'Aman & Jaya',
+      'With the blessings of our elders, we joyfully invite you to the engagement (Roka) of Jaya & Aman, Friday, 4 December 2026, Jaipur.',
+    siteName: 'Jaya & Aman',
   },
 
   opening: {
@@ -32,9 +32,9 @@ export const content = {
   /**
    * Countdown target. Written with the +05:30 offset so it is always
    * India time, whatever the guest's phone is set to.
-   * Replace 00:00 with the muhurat time once confirmed.
+   * Set to 6:00 PM (Ganesh Puja start).
    */
-  eventStart: '2026-12-04T00:00:00+05:30',
+  eventStart: '2026-12-04T18:00:00+05:30',
   countdown: {
     dateLabel: 'Friday, 4 December 2026',
     titleBefore: 'Counting the Days',
@@ -46,7 +46,7 @@ export const content = {
     heading: 'With the blessings of',
     jaya: {
       label: 'Parents of Jaya',
-      names: ['Shri Gopal Dutt Tiwari', 'Smt. Ganga Tiwari'],
+      names: ['Smt. Ganga Tiwari', 'Shri Gopal Dutt Tiwari'],
     },
     aman: {
       label: 'Parents of Aman',
@@ -63,33 +63,32 @@ export const content = {
       {
         id: 'ganesh-puja',
         title: 'Ganesh Puja',
-        date: TBD, // display text
-        time: TBD,
-        venue: TBD,
-        address: TBD,
-        // Add a Google Maps link to switch Directions on:
-        mapsUrl: '', // e.g. 'https://maps.app.goo.gl/xxxx'
+        date: 'Fri, 4 Dec 2026',
+        time: '6:00 PM',
+        venue: 'Party Hall @ Clubhouse',
+        address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
       },
       {
         id: 'ring-ceremony',
         title: 'Ring Ceremony',
         date: 'Fri, 4 Dec 2026',
-        time: TBD,
-        venue: TBD,
-        address: TBD,
-        mapsUrl: '',
+        time: '7:00 PM',
+        venue: 'Party Hall @ Clubhouse',
+        address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
       },
       {
-        id: 'lunch-dinner',
-        title: 'Lunch / Dinner',
-        date: TBD,
-        time: TBD,
-        venue: TBD,
-        address: TBD,
-        mapsUrl: '',
+        id: 'dinner',
+        title: 'Dinner',
+        date: 'Fri, 4 Dec 2026',
+        time: '8:00 PM',
+        venue: 'Party Hall @ Clubhouse',
+        address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
       },
     ],
-    orderOfEvents: TBD,
+    orderOfEvents: '', // cards are already in order; type text here to show an extra line,
     dressCode: TBD,
   },
 

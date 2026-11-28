@@ -109,13 +109,13 @@ export default function Invitation({ assets }: { assets: { ganesha: string; musi
                 <Name>{c.families.jaya.names[0]}</Name><Amp /><Name>{c.families.jaya.names[1]}</Name>
               </FamilyCard>
               <FamilyCard label={c.families.aman.label}>
-                <Name>{c.families.aman.father}</Name><Amp />
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
                   <p style={{ margin: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 8 }}>
                     <Diya /><Name inline>{c.families.aman.lateMother}</Name>
                   </p>
                   <p style={{ margin: 0, fontStyle: 'italic', fontSize: 17, color: 'var(--gold-ink)' }}>{c.families.aman.lateNote}</p>
                 </div>
+                <Amp /><Name>{c.families.aman.father}</Name>
               </FamilyCard>
             </div>
           </section>
@@ -129,7 +129,7 @@ export default function Invitation({ assets }: { assets: { ganesha: string; musi
               {c.events.list.map((ev) => <EventCard key={ev.id} ev={ev} say={say} />)}
             </div>
             <p data-reveal="" style={{ margin: 'var(--sp-5) 0 0', fontFamily: 'var(--font-sans)', fontSize: 15, letterSpacing: '.1em', fontVariantCaps: 'small-caps' }}>
-              Order of events: {c.events.orderOfEvents}<br />Dress code: {c.events.dressCode}
+              {c.events.orderOfEvents && <>Order of events: {c.events.orderOfEvents}<br /></>}Dress code: {c.events.dressCode}
             </p>
           </section>
 
@@ -211,7 +211,7 @@ function EventCard({ ev, say }: { ev: Ev; say: (m: string) => void }) {
   const rows: [string, React.ReactNode][] = [
     ['Date', ev.date],
     ['Time', ev.time],
-    ['Venue', <>{ev.venue}<br /><span style={{ fontSize: 17, fontWeight: 400 }}>Address {isTbd(ev.address) ? TBD : ev.address}</span></>],
+    ['Venue', <>{ev.venue}<br /><span style={{ fontSize: 17, fontWeight: 400 }}>{isTbd(ev.address) ? 'Address [TBD]' : ev.address}</span></>],
   ];
   const directions = ev.mapsUrl
     ? <a className="btn btn-ghost" href={ev.mapsUrl} target="_blank" rel="noopener"><PinIcon />Directions</a>
