@@ -32,7 +32,7 @@ export const content = {
   /**
    * Countdown target. Written with the +05:30 offset so it is always
    * India time, whatever the guest's phone is set to.
-   * Set to 6:00 PM (Ganesh Puja start).
+   * Set to 6:00 PM (Ring Ceremony start).
    */
   eventStart: '2026-12-04T18:00:00+05:30',
   countdown: {
@@ -61,19 +61,10 @@ export const content = {
     heading: 'The Celebrations',
     list: [
       {
-        id: 'ganesh-puja',
-        title: 'Ganesh Puja',
-        date: 'Fri, 4 Dec 2026',
-        time: '6:00 PM',
-        venue: 'Party Hall @ Clubhouse',
-        address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
-      },
-      {
         id: 'ring-ceremony',
         title: 'Ring Ceremony',
         date: 'Fri, 4 Dec 2026',
-        time: '7:00 PM',
+        time: '6:00 PM',
         venue: 'Party Hall @ Clubhouse',
         address: '4th Floor, Anukampa Sky Lounges, Arjun Rd, Kankha Ki Dhani, Jaipur, Rajasthan 302029',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Party+Hall+%40+Clubhouse%2C+Anukampa+Sky+Lounges%2C+Arjun+Rd%2C+Kankha+Ki+Dhani%2C+Jaipur%2C+Rajasthan+302029',
